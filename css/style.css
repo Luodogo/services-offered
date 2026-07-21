@@ -1,0 +1,408 @@
+/* Core Styling & Reset */
+* {
+    box-sizing: border-box; /* Ensures padding doesn't mess with width */
+}
+
+body {
+    font: 15px/1.5 Arial, Helvetica, sans-serif;
+    padding: 0;
+    margin: 0;
+    background-color: #f4f4f4;
+    width: 100%;
+    overflow-x: hidden; /* Prevents horizontal scrolling */
+}
+
+/* Global Layout - Fluid, allowing content to stretch the full page */
+.container {
+    width: 100%; 
+    max-width: 100%; 
+    padding: 0 5%; /* Replaces strict widths with responsive side padding */
+    margin: auto;
+}
+
+ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.button_1 {
+    height: 38px;
+    background: #e8491d;
+    border: 0;
+    padding-left: 20px;
+    padding-right: 20px;
+    color: #ffffff;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.dark {
+    padding: 15px;
+    background: #35424a;
+    color: #ffffff;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+}
+
+/* Header - Modern Flexbox implementation */
+header {
+    background: rgb(139, 204, 226);
+    color: white;
+    padding: 20px 0;
+    border-bottom: #e8491d 3px solid;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap; /* Permits wrapping if menu items crowd out */
+}
+
+header a {
+    color: #ffffff;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 16px;
+}
+
+header nav {
+    margin-top: 10px;
+}
+
+header ul {
+    display: flex;
+    gap: 20px;
+}
+
+header .highlight, header .current a {
+    color: #e8491d;
+    font-weight: bold;
+}
+
+header a:hover {
+    color: #cccccc;
+    font-weight: bold;
+}
+
+/* Showcase */
+#showcase {
+    min-height: 400px;
+    background: url('../image/background.avif') no-repeat center center/cover;
+    text-align: center;
+    color: rgb(10, 10, 10);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 20px 5%;
+}
+
+#showcase h1 {
+    font-size: clamp(2.5rem, 6vw, 5rem); /* Allows text to grow massive on large screens */
+    width: 100%;
+    margin: 20px 0;
+}
+
+#showcase p {
+    font-size: clamp(1.2rem, 3vw, 2rem); 
+    width: 100%;
+}
+
+/* Newsletter */
+#newsletter {
+    padding: 20px 5%;
+    color: #ffffff;
+    background: #35424a;
+}
+
+#newsletter .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+#newsletter h1 {
+    margin: 0;
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+#newsletter form {
+    display: flex;
+    gap: 5px;
+    width: 100%;
+    max-width: 500px;
+}
+
+/* Structural Layout: Main & Sidebar using Modern Flexbox */
+.main-wrapper {
+    display: flex;
+    gap: 4%;
+    margin-top: 20px;
+    padding: 0 5%;
+}
+
+article#main-col {
+    width: 66%;
+}
+
+aside#sidebar {
+    width: 30%;
+}
+
+aside#sidebar .quote input, aside#sidebar .quote textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 5px;
+}
+
+/* Three Columns Boxes */
+#boxes {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 0 5%;
+}
+
+#boxes .box {
+    text-align: center;
+    width: 31%;
+    padding: 10px;
+}
+
+#boxes .box img {
+    width: 90px;
+    max-width: 100%;
+}
+
+/* Services */
+ul#services {
+    padding: 0 5%;
+}
+
+ul#services li {
+    padding: 20px;
+    border: #cccccc solid 1px;
+    margin-bottom: 5px;
+    background: #e6e6e6;
+    border-radius: 10px;
+    background-color: rgb(177, 184, 199);
+}
+
+/* Footer Styling */
+footer { 
+  padding: 30px 0; /* Vertical padding only; lets container manage horizontal limits */
+  margin-top: 40px; 
+  color: #ffffff; 
+  background-color: gray; 
+  border-radius: 10px; 
+}
+
+footer .container {
+  display: flex;
+  justify-content: space-between; /* Spreads layout out: Nav alignment Left, Copyright text Right */
+  align-items: center;
+  flex-wrap: wrap; /* Permits breaking into clean lines on small panels */
+  gap: 20px;
+}
+
+footer nav {
+  display: flex;
+}
+
+footer ul {
+  display: flex;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 30px; /* Expands individual links cleanly across wide displays */
+  padding: 0;
+  margin: 0;
+}
+
+footer li {
+  padding: 0; /* Cleared old float-padding values for consistent spacing */
+}
+
+footer a { 
+  color: #ffffff; 
+  text-decoration: none; 
+  text-transform: uppercase; 
+  font-size: 15px; 
+  transition: color 0.2s ease;
+}
+
+footer a:hover { 
+  color: #8bcce2; /* Swapped to match your primary branding brand color */
+  font-weight: bold; 
+}
+
+footer p {
+  margin: 0;
+  font-size: 14px;
+}
+
+
+/* Floating Elements */
+.whatsapp-float {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    background: #25D366;
+    color: white;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 60px;
+    font-size: 30px;
+    text-decoration: none;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+}
+
+.logo img {
+    width: 120px;
+    height: auto;
+}
+
+#newsletter button, .quote button {
+    display: block;
+    width: 100%;
+}
+
+#newsletter form input[type="email"], .quote input, .quote textarea {
+    width: 100%;
+    margin-bottom: 5px;
+    border-radius: 8px;
+}
+
+/* ========================================================================== 
+   Responsive Media Queries (Breakpoints) 
+   ========================================================================== */
+
+/* Tablet & Smaller Devices (Screens 768px wide or smaller) */
+@media screen and (max-width: 768px) {
+    header .container, #newsletter .container, .main-wrapper, #boxes {
+        flex-direction: column; /* Vertical stacking logic replaces layout rows */
+        text-align: center;
+    }
+    
+    header #branding, header nav {
+        width: 100%;
+    }
+    
+    header ul {
+        justify-content: center;
+        padding-top: 15px;
+    }
+    
+    #newsletter form {
+        max-width: 100%;
+    }
+    
+    article#main-col, aside#sidebar, #boxes .box {
+        width: 100%; /* Columns stretch outward safely across full dimensions */
+    }
+    
+    .main-wrapper {
+        gap: 0;
+    }
+}
+
+/* Mobile Devices (Screens 480px wide or smaller) */
+@media screen and (max-width: 480px) {
+    body {
+        font-size: 14px;
+    }
+    
+    header ul {
+        flex-direction: column; /* Vertical navigation stack explicitly for narrow displays */
+        gap: 10px;
+    }
+    
+    #newsletter form {
+        flex-direction: column;
+    }
+    
+    #showcase h1 {
+        font-size: clamp(1.8rem, 8vw, 3rem); /* Keeps text scaled down on very small screens */
+    }
+}
+/* ==========================================================================
+   Responsive Distributed Footer Layout
+   ========================================================================== */
+
+footer { 
+  padding: 30px 0; /* Vertical padding only; lets container manage horizontal limits */
+  margin-top: 40px; 
+  color: #ffffff; 
+  background-color: gray; 
+  border-radius: 10px; 
+}
+
+footer .container {
+  display: flex;
+  justify-content: space-between; /* Spreads layout out: Nav alignment Left, Copyright text Right */
+  align-items: center;
+  flex-wrap: wrap; /* Permits breaking into clean lines on small panels */
+  gap: 20px;
+}
+
+footer nav {
+  display: flex;
+}
+
+footer ul {
+  display: flex;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 30px; /* Expands individual links cleanly across wide displays */
+  padding: 0;
+  margin: 0;
+}
+
+footer li {
+  padding: 0; /* Cleared old float-padding values for consistent spacing */
+}
+
+footer a { 
+  color: #ffffff; 
+  text-decoration: none; 
+  text-transform: uppercase; 
+  font-size: 15px; 
+  transition: color 0.2s ease;
+}
+
+footer a:hover { 
+  color: #8bcce2; /* Swapped to match your primary branding brand color */
+  font-weight: bold; 
+}
+
+footer p {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* ==========================================================================
+   Mobile Footer Adjustments
+   ========================================================================== */
+
+/* Tablet & Smaller Devices (Screens 768px wide or smaller) */
+@media screen and (max-width: 768px) {
+  footer .container {
+    flex-direction: column; /* Stacks components cleanly */
+    text-align: center;
+    justify-content: center;
+  }
+
+  footer ul {
+    justify-content: center; /* Re-centers navigation layout symmetrically for tiny screens */
+    gap: 20px;
+  }
+}
